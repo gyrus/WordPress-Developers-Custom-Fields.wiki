@@ -43,7 +43,7 @@ The fields array should contain an array for each field, defining the following 
 * **allowtags** (array) (optional) - For text and textarea field types, this array can specify HTML tags to be allowed, e.g. `array( 'a', 'em', 'strong' )`. By default, all tags are stripped.
 * **autop** (boolean) (optional) (default: false) - For textarea and textile fields, whether to automatically add paragraph and line break tags.
 * **preview_size** (string) ( thumbnail | medium | large | full ) (optional) (default: 'medium') - For file uploads, this specifies the size of image that should be shown when an image has been uploaded.
-* **datepicker_format** (string) (optional) (default: `datepicker_default_format`) - The format for the jQuery datapicker. For available formats, see http://docs.jquery.com/UI/Datepicker/formatDate. Note that if you're going to order queries by this field, you'll need to format according, e.g. "yy/mm/dd".
+* **datepicker_format** (string) (optional) (default: `datepicker_default_format`) - The format for the jQuery datapicker. For available formats, see http://docs.jquery.com/UI/Datepicker/formatDate. Note that if you're going to order queries by this field, you'll need to format accordingly, e.g. "yy/mm/dd".
 * **location_marker** (boolean) (optional) (default: true) - For `gmap` fields, this flag signals whether or not a marker can be placed to pinpoint a location.
 * **gmap_type** (string) (optional) ( 'hybrid' | 'roadmap' | 'satellite' | 'terrain' ) (default: 'roadmap') - For `gmap` fields, sets the initial map view type.
 
