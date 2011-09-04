@@ -1,1 +1,1 @@
-Welcome to the WordPress-Developers-Custom-Fields wiki!
+Developer's Custom Fields is a plugin for WordPress. It's designed to give developers (usually, custom theme developers) tools that make it easy to manage custom fields (a.k.a. metadata) for any post type (including media attachments) and for user profiles.
