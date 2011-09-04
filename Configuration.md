@@ -6,7 +6,7 @@ Some defaults will be overridden if the relevant constant is defined in `wp-conf
 
 ## Settings
 
-By design, this plugin has no settings page. To change any of the default settings, use [`slt_cf_setting`][Functions] to set the following keys to the required values.
+By design, this plugin has no settings page. To change any of the default settings, use `slt_cf_setting` to set the following keys to the required values. (See [[Functions]] for syntax.)
 
 * **prefix** (string) (default: '\_slt\_') - To avoid clashes with other plugins, all custom fields are stored in the database with a prefix on the key name. An underscore at the start means these values won't show up in the default WordPress custom fields meta box. If you want to use a different prefix, set it at the start of your theme's `functions.php` before you start using any custom fields, and never change it!
 * **hide_default_custom_meta_box** (boolean) (default: true) - Whether or not to hide the default custom fields meta box on post edit screens.
