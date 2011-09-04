@@ -1,3 +1,12 @@
+## Settings
+
+`<?php slt_cf_setting( $key, $value ); ?>`
+
+* **$key** (string) (required) - The key of the setting you want to update
+* **$value** (mixed) (required) - The value you want to set the setting to
+
+See [[Configuration]] for the various settings.
+
 ## Registering boxes and fields
 
 `<?php slt_cf_register_box( $box ); ?>`
@@ -47,11 +56,77 @@ The fields array should contain an array for each field, defining the following 
 * **location_marker** (boolean) (optional) (default: true) - For `gmap` fields, this flag signals whether or not a marker can be placed to pinpoint a location.
 * **gmap_type** (string) (optional) ( 'hybrid' | 'roadmap' | 'satellite' | 'terrain' ) (default: 'roadmap') - For `gmap` fields, sets the initial map view type.
 
-## Settings
+## Retrieving values
 
-`<?php slt_cf_setting( $key, $value ); ?>`
+`<?php slt_cf_field_value( $key [, $type, $id, $before, $after, $echo, $single ] ); ?>`
 
-* **$key** (string) (required) - The key of the setting you want to update
-* **$value** (mixed) (required) - The value you want to set the setting to
+* **$key** (string) (required) - The key of the field. The prefix is added automatically.
+* **$type** (string) ( post | user ) (optional) (default: 'post') - The type of object this field applies to.
+* **$id** (integer) (optional) - The ID of the object this field applies to. When `$type` is set to 'post', this defaults to the current post ID.
+* **$before** (string) (optional) (default: '') - Some text or HTML to prepend to the value. This is only part of what's returned if there is a value to return.
+* **$after** (string) (optional) (default: '') - Some text or HTML to append to the value. This is only part of what's returned if there is a value to return.
+* **$echo** (boolean) (optional) (default: false ) - Whether to echo or return the value.
+* **$single** (boolean) (optional) (default: true ) - Set this to false when the field has been defined with `single` set to false.
 
-See [[Configuration]] for the various settings.
+`<?php slt_cf_all_field_values( [ $type, $id, $multiple_fields ] ); ?>`
+
+* **$type** (string) ( 'post' | 'user' | 'attachment' ) (optional) (default: 'post') - The type of object.
+* **$id** (integer) (optional) - The ID of the object. When `$type` is set to 'post', this defaults to the current post ID.
+* **$multiple_fields** (array) (optional) - Keys for all the fields that are stored in multiple meta table fields, and should be returned as arrays. This is usually when you've set the `$single` parameter for a field to `false`.
+
+`<?php slt_cf_field_key( $key[, $object_type ] ); ?>`
+
+* **$key** (string) (required) - The key to put the prefix on.
+* **$object_type** (string) (optional) ('post' | 'user' | 'attachment') (default: 'post') - The object type. It's only really important to pass this when the object is an attachment, because attachments get the leading underscore stripped from the prefix.
+
+`<?php slt_cf_reverse_date( $date_string[, $sep, $to_timestamp ] ); ?>`
+
+If you've set the format for a date field to `yy/mm/dd`, to enable easy sorting, when you output the date you can use this function to reverse it. It optionally returns a timestamp for alternative formatting using `date`:
+
+* **$date_string** (string) (required) - The date string to reverse.
+* **$sep** (string) (optional) (default: '/') - The separator character.
+* **$to_timestamp** (boolean) (optional) (default: false) - Whether to return a timestamp or not.
+
+## Other useful functions
+
+`<?php slt_cf_get_posts_by_custom_first( $key [, $query, $custom_order, $numeric, $object_type] ); ?>`
+
+This function gets posts, but sorts first by the specified custom field key, then by a standard WordPress field.
+
+* **$key** (string) (required) - The key of the custom field to sort by first (prefix not needed).
+* **$query** (array) (optional) (default: array()) - The `WP_Query` parameters, as per http://codex.wordpress.org/Function_Reference/WP_Query#Parameters - including the second lot of ordering parameters.
+* **$custom_order** (string) ( 'ASC' | 'DESC' ) (optional) (default: 'DESC') The `order` value for the custom field ordering.
+* **$numeric** (boolean) (optional) (default: false) Set to `true` if the custom field value to be ordered by is numeric.
+* **$object_type** (string) ( 'post' | 'attachment' ) (optional) (default: 'post')
+
+## Google maps
+
+`<?php slt_cf_gmap( $type = 'output', $name = 'gmap', $values = 'stored_data', $width = 500, $height = 300, $location_marker = true, $map_type_id = 'roadmap', $echo = true, $js_callback = '', $required = true ); ?>`
+
+This function outputs a Google Map, for display or for use in a form. It's used internally, but is also designed to be leveraged by theme code or by other plugins.
+
+* **$type** (string) ( output | input ) (optional) (default: 'output') - Whether the map is for display or for use in a form.
+* **$name** (string) (optional) (default: 'gmap_{count}') - For `input` type maps, a name used as a base for the hidden input field names; for `output` type maps, this is used as based for the ID of the map container (it will be `$name_map_container`).
+* **$values** (mixed) (optional) (default: 'stored_data') - Pass the default or current values as an array. The array keys, representing the values stored by the map, are: `centre_latlng` (the latitude and longitude values for the map's centre, comma-separated); `zoom` (the zoom level); `marker_latlng` (the latitude and longitude values for the location marker). If this is set to 'stored_data', the function will attempt to get values from the current post / user metadata.
+* **$width** (integer) (optional) (default: 500) - Map width in pixels.
+* **$height** (integer) (optional) (default: 300) - Map height in pixels.
+* **$location_marker** (boolean) (optional) (default: true) - Whether or not to use a location marker.
+* **$map_type_id** (string) (optional) ( 'hybrid' | 'roadmap' | 'satellite' | 'terrain' ) (default: 'roadmap') - Sets the initial map view type.
+* **$echo** (boolean) (optional) (default: true) - Whether to echo or return the generated output.
+* **$js_callback** (string) (optional) (default: '') - If given, this will be the name of a JavaScript function to be called once the map has been written to the page. The callback will be passed a reference to the Google Map object.
+* **$required** (boolean) (optional) (default: true) - For maps in a form (type = 'input'), if this is set to false, a checkbox will be included, unchecked by default, controlling whether or not to use the  map.
+* **$object_type** (string) (optional) ( 'post' | 'user' | 'custom' ) (default: 'post') - If you're not outputting a map related to a post object, make sure you set this. The 'custom' setting should be used if the map isn't object-related, e.g. it's a map created as part of theme options.
+
+For `input` maps, when the form is submitted, `$_POST[$name]` will be an array containing the values set by the manipulation of the map, with keys corresponding to the values detailed above.
+
+## File selection
+
+`<?php slt_cf_file_select_button( $name, $value, $label = 'Select file', $preview_size = 'thumbnail', $removable = true ); ?>`
+
+This function inserts a file select field, which includes a button to open the Media Library overlay, an optional 'Remove' checkbox, a hidden field containing the file's ID, and a preview where appropriate. It's used internally, but is also designed to be leveraged by theme code or by other plugins.
+
+* **$name** (string) (required) - The name for the field containing the file's ID.
+* **$value** (string) (required) - The current value of the field.
+* **$label** (string) (optional) (default: 'Select file') A label for the button.
+* **$preview_size** (string) (optional) (default: 'thumbnail') The size for the preview of images.
+* **$removable** (boolean) (optional) (default: true) Should there be a checkbox allowing users to remove the selected file from the field?
