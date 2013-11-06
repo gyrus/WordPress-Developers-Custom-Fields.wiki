@@ -13,4 +13,5 @@
 <li>File uploads for user profiles - how to 'attach' media library items to users?</li>
 <li>Add validation mechanisms</li>
 <li><code>slt_cf_field_value</code> to handle echoing non-string values?</li>
+<li>Add the ability to apply taxonomies to uploaded files (e.g. categories to PDF uploads).</li>
 </ul>
