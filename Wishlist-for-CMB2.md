@@ -4,3 +4,4 @@ Here's a list of things that I've grown used to in DCF, which seem to be missing
 
 * **Restrict fields to users with particular capabilities.** For now, using [custom show_on filter](https://github.com/WebDevStudios/CMB2/wiki/Adding-your-own-show_on-filters).
 * **Box description / intro**
+* **Grouping by post_type etc. in select options** (see https://gist.github.com/jtsternberg/78a8eab48fb0ebae7515)
